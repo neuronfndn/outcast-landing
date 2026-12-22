@@ -91,7 +91,6 @@ del .sign {
 /* Rows and letters are both pressed into the surface */
 .line {
     box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.13);
-    animation: press 0.3s 0.4s cubic-bezier(0.6, 0, 0.9, 0.4) backwards;
 }
 
 .line > span {
@@ -104,28 +103,6 @@ del.line {
 
 ins.line {
     border-radius: 0 0 14px 14px;
-    animation-delay: 0.9s;
-}
-
-/* The die comes down once per line, and everything takes the hit */
-@keyframes press {
-    from {
-        opacity: 0;
-        transform: scale(1.07);
-    }
-}
-
-.hero {
-    animation: thud 0.3s 0.7s ease-out, thud 0.3s 1.2s ease-out;
-}
-
-@keyframes thud {
-    20% {
-        transform: translateY(4px);
-    }
-    55% {
-        transform: translateY(-1px);
-    }
 }
 
 /* Buttons */
@@ -253,11 +230,11 @@ ins.line {
 
 .hero .btn,
 .credits {
-    animation: fadeIn 0.6s 1.4s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+    animation: fadeIn 0.6s 0.2s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
 }
 
 .credits {
-    animation-delay: 1.6s;
+    animation-delay: 0.4s;
 }
 
 @keyframes fadeIn {
@@ -294,8 +271,6 @@ ins.line {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .line,
-    .hero,
     .hero .btn,
     .credits {
         animation: none;
