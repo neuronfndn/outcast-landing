@@ -9,21 +9,16 @@
     <link rel="icon" type="image/svg+xml" href="neuron.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script>document.documentElement.classList.add('js');</script>
-    <script src="paint.js" defer></script>
 </head>
 <body>
-    <div class="wall">
+    <div class="panel">
         <img class="star" src="neuron.svg" alt="Neuron" width="52" height="32">
 
         <main class="hero">
-            <!-- The text is real for screen readers and no-JS; paint.js paints it onto the canvas. -->
-            <h1 class="tag" id="headline">
-                <span class="tag-text">Welcome back to the web.</span>
-                <canvas aria-hidden="true"></canvas>
-            </h1>
+            <h1 class="headline" data-text="Welcome back&#10;to the web."><span class="metal">Welcome back
+to the web.</span></h1>
 
             <a href="https://x.com/neuronfndn" class="btn btn-secondary">Join the hype!</a>
         </main>
@@ -31,25 +26,66 @@
         <footer class="credits">
             <p class="made-by">Made by</p>
             <div class="names">
-                <a class="name" href="https://embie.tech" data-paint="ember">
-                    <span class="tag-text">ember</span>
-                    <canvas aria-hidden="true"></canvas>
+                <a class="name" href="https://embie.tech">
+                    <span class="metal">ember</span>
                     <svg class="squiggle" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
                         <path pathLength="1" d="M5 14 C14 4 22 4 30 13 S46 22 55 12 S72 4 81 13 S97 21 106 12 S122 4 131 13 S147 21 156 12 S174 5 195 11"/>
                     </svg>
                 </a>
-                <a class="name" href="https://orb.gay" data-paint="juniper">
-                    <span class="tag-text">juniper</span>
-                    <canvas aria-hidden="true"></canvas>
+                <a class="name" href="https://orb.gay">
+                    <span class="metal">juniper</span>
                     <svg class="squiggle" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
                         <path pathLength="1" d="M4 11 C12 19 20 21 28 12 S43 4 52 13 S68 21 77 12 S93 3 102 12 S118 21 127 12 S143 4 152 13 S172 20 196 9"/>
                     </svg>
                 </a>
             </div>
         </footer>
-
-        <!-- Surface relief multiplied over the paint, so it picks up the wall's texture. -->
-        <div class="relief" aria-hidden="true"></div>
     </div>
+
+    <!-- Engraving: shadow falls in from the top edge, light catches the bottom lip -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <defs>
+            <filter id="engrave" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+                <feComponentTransfer in="SourceAlpha" result="outside"><feFuncA type="table" tableValues="0.72 0"/></feComponentTransfer>
+                <feGaussianBlur in="outside" stdDeviation="2"/>
+                <feOffset dx="1" dy="3"/>
+                <feComposite in2="SourceAlpha" operator="in" result="deep"/>
+                <feGaussianBlur in="outside" stdDeviation="0.5"/>
+                <feOffset dx="0.6" dy="1.2"/>
+                <feComposite in2="SourceAlpha" operator="in" result="edge"/>
+                <feOffset in="SourceAlpha" dx="0.4" dy="1.4" result="lipShape"/>
+                <feFlood flood-color="#fff" flood-opacity="0.34"/>
+                <feComposite in2="lipShape" operator="in" result="lip"/>
+                <feOffset in="SourceAlpha" dy="-1.4" result="rim"/>
+                <feMerge>
+                    <feMergeNode in="rim"/>
+                    <feMergeNode in="lip"/>
+                    <feMergeNode in="SourceGraphic"/>
+                    <feMergeNode in="deep"/>
+                    <feMergeNode in="edge"/>
+                </feMerge>
+            </filter>
+            <filter id="engrave-small" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+                <feComponentTransfer in="SourceAlpha" result="outside"><feFuncA type="table" tableValues="0.6 0"/></feComponentTransfer>
+                <feGaussianBlur in="outside" stdDeviation="0.7"/>
+                <feOffset dx="0.4" dy="1.1"/>
+                <feComposite in2="SourceAlpha" operator="in" result="deep"/>
+                <feGaussianBlur in="outside" stdDeviation="0.3"/>
+                <feOffset dx="0.2" dy="0.6"/>
+                <feComposite in2="SourceAlpha" operator="in" result="edge"/>
+                <feOffset in="SourceAlpha" dx="0.2" dy="0.9" result="lipShape"/>
+                <feFlood flood-color="#fff" flood-opacity="0.34"/>
+                <feComposite in2="lipShape" operator="in" result="lip"/>
+                <feOffset in="SourceAlpha" dy="-0.9" result="rim"/>
+                <feMerge>
+                    <feMergeNode in="rim"/>
+                    <feMergeNode in="lip"/>
+                    <feMergeNode in="SourceGraphic"/>
+                    <feMergeNode in="deep"/>
+                    <feMergeNode in="edge"/>
+                </feMerge>
+            </filter>
+        </defs>
+    </svg>
 </body>
 </html>

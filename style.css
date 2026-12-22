@@ -11,10 +11,8 @@ body {
     font-family: 'Inter', sans-serif;
 }
 
-/* The wall: a black powder-coated panel, lit from above. It scrolls with the
-   page so the paint always stays stuck to the same spot. */
-.wall {
-    --grain-size: 640px 640px;
+/* The surface: a black powder-coated panel, lit from above */
+.panel {
     position: relative;
     isolation: isolate;
     min-height: 100vh;
@@ -29,25 +27,9 @@ body {
     background:
         radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255, 255, 255, 0.13), transparent 100%),
         radial-gradient(ellipse 85% 80% at 50% 35%, transparent 35%, rgba(0, 0, 0, 0.7) 100%),
-        url('assets/surface.webp') top center / var(--grain-size),
+        url('assets/surface.webp') top center / 640px 640px,
         #141415;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 90px rgba(0, 0, 0, 0.55);
-}
-
-.relief {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: url('assets/surface-relief.webp') top center / var(--grain-size);
-    mix-blend-mode: multiply;
-}
-
-/* Everything that isn't paint sits above the relief */
-.star,
-.btn,
-.made-by {
-    z-index: 2;
 }
 
 .star {
@@ -64,30 +46,64 @@ body {
     gap: 40px;
 }
 
-/* Painted text. Aspect ratios match the layouts in paint.js. */
-.tag {
+/* Engraved text: cut through the black coating down to bare metal */
+.headline,
+.name {
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    word-spacing: -0.18em;
+}
+
+.headline {
     position: relative;
-    aspect-ratio: 900 / 262;
-    width: min(100%, 1180px, 130vh);
+    font-size: clamp(36px, min(12.8vw, 19vh), 124px);
+    line-height: 1.08;
+    text-align: center;
+    white-space: pre-line;
 }
 
-.tag canvas,
-.name canvas {
+.metal {
+    display: block;
+    color: transparent;
+    background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px, rgba(255, 255, 255, 0.08) 3px 4px, transparent 4px 7px),
+        linear-gradient(100deg, #a9abb0 0%, #dfe0e3 22%, #b4b6bb 45%, #e9eaec 68%, #a4a6ab 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.headline .metal {
+    filter: url(#engrave);
+    /* Starts unlit, then a light passes over and stays on */
+    -webkit-mask: linear-gradient(105deg, #000 40%, rgba(0, 0, 0, 0.13) 60%) 0 0 / 300% 100% no-repeat;
+    mask: linear-gradient(105deg, #000 40%, rgba(0, 0, 0, 0.13) 60%) 0 0 / 300% 100% no-repeat;
+    animation: light 1.9s 0.3s cubic-bezier(0.45, 0.05, 0.35, 1) backwards;
+}
+
+/* The glint that travels with the light */
+.headline::after {
+    content: attr(data-text);
     position: absolute;
+    inset: 0;
+    color: transparent;
+    background: linear-gradient(105deg, transparent 45%, rgba(255, 255, 255, 0.8) 50%, transparent 55%) 0 0 / 300% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
     pointer-events: none;
+    animation: light 1.9s 0.3s cubic-bezier(0.45, 0.05, 0.35, 1) backwards;
 }
 
-.tag-text {
-    font-size: 32px; /* only visible without JS */
+.name .metal {
+    filter: url(#engrave-small);
 }
 
-.js .tag-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+@keyframes light {
+    from {
+        -webkit-mask-position: 100% 0;
+        mask-position: 100% 0;
+        background-position: 100% 0;
+    }
 }
 
 /* Buttons */
@@ -166,26 +182,18 @@ body {
 .name {
     position: relative;
     display: block;
-    height: 84px;
-    color: #fff;
+    font-size: 32px;
+    line-height: 1.3;
     text-decoration: none;
-}
-
-.name[data-paint="ember"] {
-    aspect-ratio: 270 / 150;
-}
-
-.name[data-paint="juniper"] {
-    aspect-ratio: 316 / 150;
 }
 
 /* Blue marker line, drawn on hover */
 .squiggle {
     position: absolute;
     left: 0;
-    bottom: -8px;
+    bottom: -10px;
     width: 100%;
-    height: 16px;
+    height: 12px;
     overflow: visible;
     pointer-events: none;
 }
@@ -193,7 +201,7 @@ body {
 .squiggle path {
     fill: none;
     stroke: #2f6bff;
-    stroke-width: 6;
+    stroke-width: 4;
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
@@ -219,55 +227,56 @@ body {
     outline-offset: 4px;
 }
 
-/* The button and credits wait for the paint (paint.js adds .show) */
-.js .btn,
-.js .made-by {
-    opacity: 0;
+.hero .btn,
+.credits {
+    animation: fadeIn 0.6s 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
 }
 
-.js .btn.show,
-.js .made-by.show {
-    opacity: 1;
-    transition: opacity 0.4s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.2s ease;
+.credits {
+    animation-delay: 1.9s;
 }
 
-/* No hover on touch screens, so the lines draw themselves in after the names */
-@media (hover: none) {
-    .name.show .squiggle path {
-        stroke-dashoffset: 0;
-        opacity: 1;
-        transition: stroke-dashoffset 0.45s ease-out, opacity 0s;
+@keyframes fadeIn {
+    from {
+        opacity: 0;
     }
 }
 
-/* Phones: headline breaks into three lines */
+/* No hover on touch screens, so the lines are always there */
+@media (hover: none) {
+    .squiggle path {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+/* Phones */
 @media (max-width: 600px) {
-    .wall {
-        padding-top: 28px;
-        gap: 20px;
+    .panel {
+        padding-top: 40px;
     }
 
     .hero {
-        gap: 28px;
-    }
-
-    .tag {
-        aspect-ratio: 450 / 386;
-        width: min(100%, 400px);
-    }
-
-    .names {
         gap: 32px;
     }
 
-    .name {
-        height: 72px;
+    .headline .metal {
+        filter: url(#engrave-small);
+    }
+
+    .names {
+        gap: 40px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .js .btn.show,
-    .js .made-by.show,
+    .headline .metal,
+    .headline::after,
+    .hero .btn,
+    .credits {
+        animation: none;
+    }
+
     .squiggle path,
     .name:hover .squiggle path,
     .name:focus-visible .squiggle path {
