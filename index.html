@@ -3,47 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0b0b0c">
     <title>Outcast</title>
-    <meta name="description" content="Meet Outcast — the last publishing platform you'll ever need. Drop your blogs, fanfics, or art here. You own it anyway, not us. All without censorship.*">
+    <meta name="description" content="Welcome back to the web.">
     <link rel="icon" type="image/svg+xml" href="neuron.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,500;1,500&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="paint.js" defer></script>
 </head>
 <body>
-    <div class="landing-page">
-        <div class="background-layers" aria-hidden="true">
-            <div class="bg-black"></div>
-            <div class="bg-grain"></div>
-            <div class="bg-vector"></div>
-        </div>
+    <div class="wall">
+        <img class="star" src="neuron.svg" alt="Neuron" width="52" height="32">
 
         <main class="hero">
-            <div class="content-wrapper">
-                <h1 class="heading">
-                    <span>Decentralised</span>
-                    <span class="sub-line">publishing</span>
-                </h1>
-                <p class="subheading">
-                    Meet Outcast — the last publishing platform you'll ever need. Drop your blogs, fanfics, or art here. You own it anyway, not us. All without censorship.*
-                </p>
-                <div class="button-group">
-                    <a href="/about.html" class="btn btn-primary">
-                        <span>The manifesto</span>
-                        <img src="assets/arrow-right.svg" alt="" class="icon">
-                    </a>
-                    <a href="https://x.com/neuronfndn" class="btn btn-secondary">
-                        Join the hype!
-                    </a>
-                </div>
-            </div>
+            <!-- The text is real for screen readers and no-JS; paint.js paints it onto the canvas. -->
+            <h1 class="tag" id="headline">
+                <span class="tag-text">Welcome back to the web.</span>
+                <canvas aria-hidden="true"></canvas>
+            </h1>
+
+            <a href="https://x.com/neuronfndn" class="btn btn-secondary">Join the hype!</a>
         </main>
 
-        <footer class="footer">
-            <p>*All content must follow our acceptable distribution policy.</p>
+        <footer class="credits">
+            <p class="made-by">Made by</p>
+            <div class="names">
+                <a class="name" href="https://embie.tech" data-paint="ember">
+                    <span class="tag-text">ember</span>
+                    <canvas aria-hidden="true"></canvas>
+                    <svg class="squiggle" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
+                        <path pathLength="1" d="M5 14 C14 4 22 4 30 13 S46 22 55 12 S72 4 81 13 S97 21 106 12 S122 4 131 13 S147 21 156 12 S174 5 195 11"/>
+                    </svg>
+                </a>
+                <a class="name" href="https://orb.gay" data-paint="juniper">
+                    <span class="tag-text">juniper</span>
+                    <canvas aria-hidden="true"></canvas>
+                    <svg class="squiggle" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
+                        <path pathLength="1" d="M4 11 C12 19 20 21 28 12 S43 4 52 13 S68 21 77 12 S93 3 102 12 S118 21 127 12 S143 4 152 13 S172 20 196 9"/>
+                    </svg>
+                </a>
+            </div>
         </footer>
+
+        <!-- Surface relief multiplied over the paint, so it picks up the wall's texture. -->
+        <div class="relief" aria-hidden="true"></div>
     </div>
 </body>
 </html>
