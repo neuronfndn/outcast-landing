@@ -252,7 +252,7 @@ body {
     }
 
     .tag {
-        aspect-ratio: 450 / 440;
+        aspect-ratio: 450 / 386;
         width: min(100%, 400px);
     }
 

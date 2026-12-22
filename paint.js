@@ -1,5 +1,5 @@
 /*
- * Paints the headline, the marker note and the names onto the wall.
+ * Paints the headline and the names onto the wall.
  *
  * Letters are single-line pen strokes (SVG path data) rather than a font, so
  * they can be painted in the order a hand would paint them. Glyph space: the
@@ -29,11 +29,6 @@
         u: [52, 'M5 -50 C2 -30 0 -3 15 1 C29 3 38 -16 42 -49 C40 -28 40 -7 49 0'],
         w: [76, 'M2 -50 C4 -30 10 -12 19 -1 C26 -11 31 -24 36 -37 C41 -22 47 -9 55 -1 C63 -14 69 -32 74 -53'],
         '.': [12, 'M5 -4 L7 -3'],
-        ',': [20, 'M9 -6 C10 3 6 9 1 15'],
-        2: [54, 'M4 -72 C10 -93 41 -92 40 -68 C38 -46 16 -22 3 -2 C18 -6 34 -4 50 -3'],
-        3: [50, 'M5 -84 C20 -95 43 -89 39 -68 C36 -54 24 -49 14 -47 C35 -49 47 -36 43 -18 C36 3 12 4 1 -9'],
-        4: [58, 'M27 -90 C19 -66 10 -48 2 -33 C18 -31 35 -31 53 -34', 'M38 -60 C36 -36 35 -16 36 5'],
-        '?': [46, 'M4 -72 C9 -95 43 -93 40 -68 C38 -50 22 -46 21 -24', 'M21 -4 L22 -2'],
         ' ': [30],
     };
 
@@ -41,18 +36,16 @@
     // Drips are [x, y, length, width]; they start from the nearest bit of paint.
     const WIDE = {
         size: [900, 262],
-        spray: [['Welcome', 22, 112, 1], ['back to the web.', 8, 244, 1]],
-        note: { x: 556, y: 118, size: 0.298, tilt: -0.045, width: 3.6 },
-        drips: [[45, 110, 66, 4.6], [198, 110, 30, 3.2], [312, 112, 34, 4.4], [330, 112, 20, 3], [30, 246, 44, 3.6],
+        spray: [['Welcome', 205, 112, 1], ['back to the web.', 8, 244, 1]],
+        drips: [[228, 110, 66, 4.6], [381, 110, 30, 3.2], [495, 112, 34, 4.4], [513, 112, 20, 3], [30, 246, 44, 3.6],
             [103, 246, 84, 4.8], [330, 246, 34, 3], [478, 246, 42, 4.2], [662, 243, 84, 4.8], [672, 243, 40, 3.2],
             [790, 246, 54, 3.8]],
     };
     const NARROW = {
-        size: [450, 440],
-        spray: [['Welcome', 10, 104, 0.9], ['back to', 12, 234, 1], ['the web.', 10, 418, 1]],
-        note: { x: 156, y: 300, size: 0.255, tilt: -0.045, width: 3.3 },
-        drips: [[36, 102, 24, 4.4], [172, 104, 28, 3.4], [292, 103, 60, 4.2], [30, 236, 62, 4.4], [108, 236, 30, 3.4],
-            [78, 420, 40, 3.8], [226, 418, 62, 4.8], [236, 418, 44, 3.4], [370, 420, 50, 4]],
+        size: [450, 386],
+        spray: [['Welcome', 10, 104, 0.9], ['back to', 12, 234, 1], ['the web.', 10, 364, 1]],
+        drips: [[36, 102, 24, 4.4], [172, 104, 28, 3.4], [292, 103, 60, 4.2], [30, 236, 34, 4.4], [108, 236, 30, 3.4],
+            [78, 366, 40, 3.8], [226, 364, 62, 4.8], [236, 364, 44, 3.4], [370, 366, 50, 4]],
     };
     const NAMES = {
         ember: {
@@ -70,7 +63,6 @@
     };
 
     const SPRAY = '#f4f2ec';
-    const RED = '#e3142b';
     const SLANT = 0.17;
     const BLEED = 90; // units of canvas around the text for overspray and drips
 
@@ -100,7 +92,7 @@
     }
 
     // Lays a line of text out as a list of strokes, each a list of points
-    function write(text, x, y, scale, step, rnd, wobble, tilt = 0) {
+    function write(text, x, y, scale, step, rnd, wobble) {
         const strokes = [];
         let pen = 0;
         for (const char of text) {
@@ -114,7 +106,7 @@
                 strokes.push(sample(d, step / scale, (px, py) => {
                     const gx = at + px * cos - py * sin - py * SLANT;
                     const gy = dy + px * sin + py * cos;
-                    return [x + (gx - gy * tilt) * scale, y + (gy + gx * tilt) * scale];
+                    return [x + gx * scale, y + gy * scale];
                 }));
             }
             pen += advance + 9;
@@ -229,68 +221,6 @@
         };
     }
 
-    // One angry back-and-forth line over whatever the points cover
-    function scribblePath(points, rnd) {
-        const xs = points.map((p) => p[0]);
-        const left = Math.min(...xs) - 8;
-        const right = Math.max(...xs) + 8;
-        const near = (x) => {
-            const ys = points.filter((p) => Math.abs(p[0] - x) < 30).map((p) => p[1]);
-            return [Math.min(...ys), Math.max(...ys)];
-        };
-        const zigs = 11;
-        let d = '';
-        for (let i = 0; i <= zigs; i++) {
-            const x = left + ((right - left) * (i + (rnd() - 0.5) * 0.5)) / zigs;
-            const [top, bottom] = near(x);
-            const y = i % 2 ? top + rnd() * 7 : bottom - rnd() * 7;
-            // Lean each peak so the line slants like a quick wrist movement
-            const px = x + (i % 2 ? 9 : -9);
-            d += i ? ` S${px + (i % 2 ? -3 : 3)} ${y} ${px} ${y}` : `M${px} ${y} C${px} ${y} ${px} ${y} ${px} ${y}`;
-        }
-        // Then straight back through the middle
-        const [t1, b1] = near(right);
-        const [t2, b2] = near(left);
-        const mid = (left + right) / 2;
-        const m1 = (t1 + b1) / 2;
-        const m2 = (t2 + b2) / 2;
-        return `${d} C${right + 14} ${m1 - 6} ${mid + 60} ${m1 + 6} ${mid} ${(m1 + m2) / 2} S${left + 40} ${m2 + 4} ${left - 2} ${m2 + 1}`;
-    }
-
-    // Chisel-tip marker: parallel bristle lines with a little dry streaking
-    function markerStrokes(ctx, strokes, width, start, duration, rnd) {
-        const bristles = Array.from({ length: 9 }, (_, i) => {
-            const o = (i / 8 - 0.5) * width;
-            return { x: o * 0.62, y: -o * 0.78, alpha: 0.62 + rnd() * 0.38 };
-        });
-        const segments = [];
-        for (const stroke of strokes) {
-            for (let i = 1; i < stroke.length; i++) segments.push([stroke[i - 1], stroke[i]]);
-        }
-        let done = 0;
-        return {
-            start,
-            duration,
-            draw(progress) {
-                const until = Math.floor(progress * segments.length);
-                ctx.lineCap = 'round';
-                ctx.strokeStyle = RED;
-                for (; done < until; done++) {
-                    const [a, b] = segments[done];
-                    for (const bristle of bristles) {
-                        ctx.globalAlpha = bristle.alpha * (0.8 + rnd() * 0.2);
-                        ctx.lineWidth = width * 0.24;
-                        ctx.beginPath();
-                        ctx.moveTo(a[0] + bristle.x, a[1] + bristle.y);
-                        ctx.lineTo(b[0] + bristle.x, b[1] + bristle.y);
-                        ctx.stroke();
-                    }
-                }
-                ctx.globalAlpha = 1;
-            },
-        };
-    }
-
     // Sizes the canvas to its element (plus bleed) and maps glyph units onto it
     function prepare(element, layout) {
         const canvas = element.querySelector('canvas');
@@ -326,7 +256,7 @@
             const [x, y] = points[nearest];
             jobs.push(drip(ctx, [x, y, d[2], d[3]], start + (nearest / points.length) * duration + 180 + rnd() * 350, rnd));
         }
-        return { jobs, ctx, rnd };
+        return { jobs };
     }
 
     const headline = document.getElementById('headline');
@@ -334,17 +264,11 @@
     const narrow = window.matchMedia('(max-width: 600px)');
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const T = { spray: 350, sprayFor: 3000, note: 3600, noteFor: 1300, scribble: 5150, scribbleFor: 700, button: 5900, names: 6100 };
+    const T = { spray: 350, sprayFor: 3000, button: 3600, names: 3800 };
 
     function plan() {
         const layout = narrow.matches ? NARROW : WIDE;
-        const { jobs, ctx, rnd } = sprayText(headline, layout, T.spray, T.sprayFor, 11);
-
-        const { x, y, size, tilt, width: nib } = layout.note;
-        const note = write('Web2, Web3, Web4?', x, y, size, 0.8, rnd, 6, tilt);
-        jobs.push(markerStrokes(ctx, note, nib, T.note, T.noteFor, rnd));
-        const scribble = [sample(scribblePath(note.flat(), rnd), 1, (px, py) => [px, py])];
-        jobs.push(markerStrokes(ctx, scribble, nib * 0.9, T.scribble, T.scribbleFor, rnd));
+        const { jobs } = sprayText(headline, layout, T.spray, T.sprayFor, 11);
 
         names.forEach((element, i) => {
             jobs.push(...sprayText(element, NAMES[element.dataset.paint], T.names + i * 750, 700, 31 + i).jobs);
