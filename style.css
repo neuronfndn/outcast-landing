@@ -47,30 +47,43 @@ body {
     gap: 40px;
 }
 
-/* Stamped text: pressed into the surface, shaped only by shadow and light */
+/* Headline, written as a diff */
 .headline,
 .name {
     font-family: 'DM Mono', monospace;
     font-weight: 500;
     letter-spacing: -0.04em;
-    word-spacing: -0.18em;
 }
 
 .headline {
-    font-size: clamp(36px, min(12.8vw, 19vh), 124px);
-    line-height: 1.08;
-    text-align: center;
-    white-space: pre-line;
+    font-size: clamp(28px, min(5.1vw, 11vh), 70px);
+    line-height: 1.15;
+    word-spacing: -0.12em;
 }
 
-.stamp {
-    display: block;
+.line {
+    display: flex;
+    gap: 0.6em;
+    padding: 0.16em 0.4em;
+    text-decoration: none;
+}
+
+.keep {
+    white-space: nowrap;
+}
+
+/* Stamped version: pressed into the surface, shaped only by shadow and light */
+.stamped .line {
     color: #000;
     filter: url(#stamp);
     animation: press 0.3s 0.4s cubic-bezier(0.6, 0, 0.9, 0.4) backwards;
 }
 
-/* The die comes down, then everything takes the hit */
+.stamped del.line {
+    animation-delay: 0.9s;
+}
+
+/* The die comes down once per line, and everything takes the hit */
 @keyframes press {
     from {
         opacity: 0;
@@ -78,8 +91,8 @@ body {
     }
 }
 
-.hero {
-    animation: thud 0.3s 0.7s ease-out;
+.stamped .hero {
+    animation: thud 0.3s 0.7s ease-out, thud 0.3s 1.2s ease-out;
 }
 
 @keyframes thud {
@@ -89,6 +102,38 @@ body {
     55% {
         transform: translateY(-1px);
     }
+}
+
+/* Flat version: plain text with diff colours */
+.flat ins.line {
+    color: #e4f3e7;
+    background: rgba(70, 200, 110, 0.13);
+}
+
+.flat ins .sign {
+    color: #56d07c;
+}
+
+.flat del.line {
+    color: rgba(255, 226, 224, 0.55);
+    background: rgba(240, 80, 75, 0.1);
+}
+
+.flat del .sign {
+    color: #f0605a;
+}
+
+.flat .headline {
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.flat .line {
+    animation: fadeIn 0.5s 0.3s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+}
+
+.flat del.line {
+    animation-delay: 0.7s;
 }
 
 /* Buttons */
@@ -216,11 +261,11 @@ body {
 
 .hero .btn,
 .credits {
-    animation: fadeIn 0.6s 1s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+    animation: fadeIn 0.6s 1.4s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
 }
 
 .credits {
-    animation-delay: 1.2s;
+    animation-delay: 1.6s;
 }
 
 @keyframes fadeIn {
@@ -247,14 +292,19 @@ body {
         gap: 32px;
     }
 
-    .stamp {
+    .headline {
+        font-size: calc((100vw - 48px) / 10);
+    }
+
+    .stamped .line {
         filter: url(#stamp-small);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .stamp,
-    .hero,
+    .stamped .line,
+    .stamped .hero,
+    .flat .line,
     .hero .btn,
     .credits {
         animation: none;

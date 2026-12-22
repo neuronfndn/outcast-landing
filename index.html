@@ -5,20 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0b0b0c">
     <title>Outcast</title>
-    <meta name="description" content="Welcome back to the web.">
+    <meta name="description" content="Welcome back to the internet.">
     <link rel="icon" type="image/svg+xml" href="neuron.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="stamped">
     <div class="panel">
         <img class="star" src="neuron.svg" alt="Neuron" width="52" height="32">
 
         <main class="hero">
-            <h1 class="headline"><span class="stamp">Welcome back
-to the web.</span></h1>
+            <h1 class="headline">
+                <ins class="line"><span class="sign" aria-hidden="true">+</span><span>Welcome back <span class="keep">to the internet</span></span></ins>
+                <del class="line"><span class="sign" aria-hidden="true">-</span><span>Owned by <span class="keep">tech giants</span></span></del>
+            </h1>
 
             <a href="https://x.com/neuronfndn" class="btn btn-secondary">Join the hype!</a>
         </main>
@@ -51,19 +53,19 @@ to the web.</span></h1>
                 <feFlood flood-color="#000" flood-opacity="0.42"/>
                 <feComposite in2="SourceAlpha" operator="in" result="floor"/>
                 <!-- shadow cast by the top edge -->
-                <feGaussianBlur in="outside" stdDeviation="2.2"/>
-                <feOffset dx="1.1" dy="3.5"/>
+                <feGaussianBlur in="outside" stdDeviation="1.6"/>
+                <feOffset dx="0.8" dy="2.6"/>
                 <feComposite in2="SourceAlpha" operator="in" result="shade"/>
                 <!-- lower wall facing the light -->
                 <feFlood flood-color="#fff" flood-opacity="0.3"/>
                 <feComposite in2="outside" operator="in"/>
-                <feOffset dy="-2.2"/>
+                <feOffset dy="-1.7"/>
                 <feGaussianBlur stdDeviation="0.99"/>
                 <feComposite in2="SourceAlpha" operator="in" result="wall"/>
                 <!-- bright lip along the bottom edge -->
                 <feFlood flood-color="#fff" flood-opacity="0.5"/>
                 <feComposite in2="SourceAlpha" operator="in"/>
-                <feOffset dx="0.5" dy="1.6"/>
+                <feOffset dx="0.4" dy="1.4"/>
                 <feGaussianBlur stdDeviation="0.3"/>
                 <feComposite in2="SourceAlpha" operator="out" result="lip"/>
                 <feMerge>
@@ -80,7 +82,7 @@ to the web.</span></h1>
                 <feComposite in2="SourceAlpha" operator="in" result="floor"/>
                 <!-- shadow cast by the top edge -->
                 <feGaussianBlur in="outside" stdDeviation="1"/>
-                <feOffset dx="0.5" dy="1.6"/>
+                <feOffset dx="0.4" dy="1.4"/>
                 <feComposite in2="SourceAlpha" operator="in" result="shade"/>
                 <!-- lower wall facing the light -->
                 <feFlood flood-color="#fff" flood-opacity="0.3"/>
