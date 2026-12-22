@@ -17,7 +17,7 @@
         <img class="star" src="neuron.svg" alt="Neuron" width="52" height="32">
 
         <main class="hero">
-            <h1 class="headline" data-text="Welcome back&#10;to the web."><span class="metal">Welcome back
+            <h1 class="headline"><span class="stamp">Welcome back
 to the web.</span></h1>
 
             <a href="https://x.com/neuronfndn" class="btn btn-secondary">Join the hype!</a>
@@ -42,47 +42,63 @@ to the web.</span></h1>
         </footer>
     </div>
 
-    <!-- Engraving: shadow falls in from the top edge, light catches the bottom lip -->
+    <!-- Stamped text: only shadow and light, the surface shows through -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
         <defs>
-            <filter id="engrave" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
-                <feComponentTransfer in="SourceAlpha" result="outside"><feFuncA type="table" tableValues="0.72 0"/></feComponentTransfer>
-                <feGaussianBlur in="outside" stdDeviation="2"/>
-                <feOffset dx="1" dy="3"/>
-                <feComposite in2="SourceAlpha" operator="in" result="deep"/>
-                <feGaussianBlur in="outside" stdDeviation="0.5"/>
-                <feOffset dx="0.6" dy="1.2"/>
-                <feComposite in2="SourceAlpha" operator="in" result="edge"/>
-                <feOffset in="SourceAlpha" dx="0.4" dy="1.4" result="lipShape"/>
-                <feFlood flood-color="#fff" flood-opacity="0.34"/>
-                <feComposite in2="lipShape" operator="in" result="lip"/>
-                <feOffset in="SourceAlpha" dy="-1.4" result="rim"/>
+            <filter id="stamp" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+                <feComponentTransfer in="SourceAlpha" result="outside"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+                <!-- sunken floor: the same surface, just in shade -->
+                <feFlood flood-color="#000" flood-opacity="0.42"/>
+                <feComposite in2="SourceAlpha" operator="in" result="floor"/>
+                <!-- shadow cast by the top edge -->
+                <feGaussianBlur in="outside" stdDeviation="2.2"/>
+                <feOffset dx="1.1" dy="3.5"/>
+                <feComposite in2="SourceAlpha" operator="in" result="shade"/>
+                <!-- lower wall facing the light -->
+                <feFlood flood-color="#fff" flood-opacity="0.3"/>
+                <feComposite in2="outside" operator="in"/>
+                <feOffset dy="-2.2"/>
+                <feGaussianBlur stdDeviation="0.99"/>
+                <feComposite in2="SourceAlpha" operator="in" result="wall"/>
+                <!-- bright lip along the bottom edge -->
+                <feFlood flood-color="#fff" flood-opacity="0.5"/>
+                <feComposite in2="SourceAlpha" operator="in"/>
+                <feOffset dx="0.5" dy="1.6"/>
+                <feGaussianBlur stdDeviation="0.3"/>
+                <feComposite in2="SourceAlpha" operator="out" result="lip"/>
                 <feMerge>
-                    <feMergeNode in="rim"/>
                     <feMergeNode in="lip"/>
-                    <feMergeNode in="SourceGraphic"/>
-                    <feMergeNode in="deep"/>
-                    <feMergeNode in="edge"/>
+                    <feMergeNode in="floor"/>
+                    <feMergeNode in="wall"/>
+                    <feMergeNode in="shade"/>
                 </feMerge>
             </filter>
-            <filter id="engrave-small" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
-                <feComponentTransfer in="SourceAlpha" result="outside"><feFuncA type="table" tableValues="0.6 0"/></feComponentTransfer>
-                <feGaussianBlur in="outside" stdDeviation="0.7"/>
-                <feOffset dx="0.4" dy="1.1"/>
-                <feComposite in2="SourceAlpha" operator="in" result="deep"/>
-                <feGaussianBlur in="outside" stdDeviation="0.3"/>
-                <feOffset dx="0.2" dy="0.6"/>
-                <feComposite in2="SourceAlpha" operator="in" result="edge"/>
-                <feOffset in="SourceAlpha" dx="0.2" dy="0.9" result="lipShape"/>
-                <feFlood flood-color="#fff" flood-opacity="0.34"/>
-                <feComposite in2="lipShape" operator="in" result="lip"/>
-                <feOffset in="SourceAlpha" dy="-0.9" result="rim"/>
+            <filter id="stamp-small" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+                <feComponentTransfer in="SourceAlpha" result="outside"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+                <!-- sunken floor: the same surface, just in shade -->
+                <feFlood flood-color="#000" flood-opacity="0.42"/>
+                <feComposite in2="SourceAlpha" operator="in" result="floor"/>
+                <!-- shadow cast by the top edge -->
+                <feGaussianBlur in="outside" stdDeviation="1"/>
+                <feOffset dx="0.5" dy="1.6"/>
+                <feComposite in2="SourceAlpha" operator="in" result="shade"/>
+                <!-- lower wall facing the light -->
+                <feFlood flood-color="#fff" flood-opacity="0.3"/>
+                <feComposite in2="outside" operator="in"/>
+                <feOffset dy="-1.1"/>
+                <feGaussianBlur stdDeviation="0.50"/>
+                <feComposite in2="SourceAlpha" operator="in" result="wall"/>
+                <!-- bright lip along the bottom edge -->
+                <feFlood flood-color="#fff" flood-opacity="0.5"/>
+                <feComposite in2="SourceAlpha" operator="in"/>
+                <feOffset dx="0.3" dy="1"/>
+                <feGaussianBlur stdDeviation="0.3"/>
+                <feComposite in2="SourceAlpha" operator="out" result="lip"/>
                 <feMerge>
-                    <feMergeNode in="rim"/>
                     <feMergeNode in="lip"/>
-                    <feMergeNode in="SourceGraphic"/>
-                    <feMergeNode in="deep"/>
-                    <feMergeNode in="edge"/>
+                    <feMergeNode in="floor"/>
+                    <feMergeNode in="wall"/>
+                    <feMergeNode in="shade"/>
                 </feMerge>
             </filter>
         </defs>

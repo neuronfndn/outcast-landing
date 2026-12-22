@@ -25,6 +25,7 @@ body {
     padding: 48px 24px max(40px, env(safe-area-inset-bottom));
     overflow: hidden;
     background:
+        radial-gradient(ellipse 60% 45% at 50% 42%, rgba(255, 255, 255, 0.1), transparent 100%),
         radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255, 255, 255, 0.13), transparent 100%),
         radial-gradient(ellipse 85% 80% at 50% 35%, transparent 35%, rgba(0, 0, 0, 0.7) 100%),
         url('assets/surface.webp') top center / 640px 640px,
@@ -46,7 +47,7 @@ body {
     gap: 40px;
 }
 
-/* Engraved text: cut through the black coating down to bare metal */
+/* Stamped text: pressed into the surface, shaped only by shadow and light */
 .headline,
 .name {
     font-family: 'DM Mono', monospace;
@@ -56,49 +57,37 @@ body {
 }
 
 .headline {
-    position: relative;
     font-size: clamp(36px, min(12.8vw, 19vh), 124px);
     line-height: 1.08;
     text-align: center;
     white-space: pre-line;
 }
 
-.metal {
+.stamp {
     display: block;
-    color: transparent;
-    background:
-        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px, rgba(255, 255, 255, 0.08) 3px 4px, transparent 4px 7px),
-        linear-gradient(100deg, #a9abb0 0%, #dfe0e3 22%, #b4b6bb 45%, #e9eaec 68%, #a4a6ab 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
+    color: #000;
+    filter: url(#stamp);
+    animation: press 0.3s 0.4s cubic-bezier(0.6, 0, 0.9, 0.4) backwards;
 }
 
-.headline .metal {
-    filter: url(#engrave);
-    /* Starts unlit, then a light passes over and stays on */
-    -webkit-mask: linear-gradient(105deg, #000 40%, rgba(0, 0, 0, 0.13) 60%) 0 0 / 300% 100% no-repeat;
-    mask: linear-gradient(105deg, #000 40%, rgba(0, 0, 0, 0.13) 60%) 0 0 / 300% 100% no-repeat;
-    animation: light 1.9s 0.3s cubic-bezier(0.45, 0.05, 0.35, 1) backwards;
-}
-
-/* The glint that travels with the light */
-.headline::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    color: transparent;
-    background: linear-gradient(105deg, transparent 45%, rgba(255, 255, 255, 0.8) 50%, transparent 55%) 0 0 / 300% 100% no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    pointer-events: none;
-    animation: light 1.9s 0.3s cubic-bezier(0.45, 0.05, 0.35, 1) backwards;
-}
-
-@keyframes light {
+/* The die comes down, then everything takes the hit */
+@keyframes press {
     from {
-        -webkit-mask-position: 100% 0;
-        mask-position: 100% 0;
-        background-position: 100% 0;
+        opacity: 0;
+        transform: scale(1.07);
+    }
+}
+
+.hero {
+    animation: thud 0.3s 0.7s ease-out;
+}
+
+@keyframes thud {
+    20% {
+        transform: translateY(4px);
+    }
+    55% {
+        transform: translateY(-1px);
     }
 }
 
@@ -227,11 +216,11 @@ body {
 
 .hero .btn,
 .credits {
-    animation: fadeIn 0.6s 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+    animation: fadeIn 0.6s 1s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
 }
 
 .credits {
-    animation-delay: 1.9s;
+    animation-delay: 1.2s;
 }
 
 @keyframes fadeIn {
@@ -258,14 +247,14 @@ body {
         gap: 32px;
     }
 
-    .headline .metal {
-        filter: url(#engrave-small);
+    .stamp {
+        filter: url(#stamp-small);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .headline .metal,
-    .headline::after,
+    .stamp,
+    .hero,
     .hero .btn,
     .credits {
         animation: none;
