@@ -56,7 +56,7 @@ body {
 }
 
 .headline {
-    font-size: clamp(28px, min(5.1vw, 11vh), 70px);
+    font-size: clamp(28px, min(6.4vw, 13vh), 84px);
     line-height: 1.15;
     word-spacing: -0.12em;
 }
@@ -66,9 +66,6 @@ body {
     gap: 0.6em;
     padding: 0.16em 0.4em;
     text-decoration: none;
-}
-
-.keep {
     white-space: nowrap;
 }
 
@@ -101,11 +98,11 @@ del .sign {
     filter: url(#stamp);
 }
 
-.stamped ins.line {
+.stamped del.line {
     border-radius: 14px 14px 0 0;
 }
 
-.stamped del.line {
+.stamped ins.line {
     border-radius: 0 0 14px 14px;
     animation-delay: 0.9s;
 }
@@ -141,7 +138,7 @@ del .sign {
     animation: fadeIn 0.5s 0.3s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
 }
 
-.flat del.line {
+.flat ins.line {
     animation-delay: 0.7s;
 }
 
@@ -302,7 +299,7 @@ del .sign {
     }
 
     .headline {
-        font-size: calc((100vw - 48px) / 10);
+        font-size: calc((100vw - 48px) / 13.4);
     }
 
     .stamped .line > span {
