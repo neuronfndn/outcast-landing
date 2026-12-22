@@ -88,21 +88,21 @@ del .sign {
     color: #f0605a;
 }
 
-/* Stamped version: rows and letters are both pressed into the surface */
-.stamped .line {
+/* Rows and letters are both pressed into the surface */
+.line {
     box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.13);
     animation: press 0.3s 0.4s cubic-bezier(0.6, 0, 0.9, 0.4) backwards;
 }
 
-.stamped .line > span {
+.line > span {
     filter: url(#stamp);
 }
 
-.stamped del.line {
+del.line {
     border-radius: 14px 14px 0 0;
 }
 
-.stamped ins.line {
+ins.line {
     border-radius: 0 0 14px 14px;
     animation-delay: 0.9s;
 }
@@ -115,7 +115,7 @@ del .sign {
     }
 }
 
-.stamped .hero {
+.hero {
     animation: thud 0.3s 0.7s ease-out, thud 0.3s 1.2s ease-out;
 }
 
@@ -126,20 +126,6 @@ del .sign {
     55% {
         transform: translateY(-1px);
     }
-}
-
-/* Flat version */
-.flat .headline {
-    border-radius: 14px;
-    overflow: hidden;
-}
-
-.flat .line {
-    animation: fadeIn 0.5s 0.3s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
-}
-
-.flat ins.line {
-    animation-delay: 0.7s;
 }
 
 /* Buttons */
@@ -302,15 +288,14 @@ del .sign {
         font-size: calc((100vw - 48px) / 13.4);
     }
 
-    .stamped .line > span {
+    .line > span {
         filter: url(#stamp-small);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .stamped .line,
-    .stamped .hero,
-    .flat .line,
+    .line,
+    .hero,
     .hero .btn,
     .credits {
         animation: none;
