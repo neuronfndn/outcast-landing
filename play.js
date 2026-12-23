@@ -1,6 +1,20 @@
 // Easter egg: the pictures of Outcast can be played with. Nothing is sent or saved.
 const demo = name => document.querySelector(`[data-demo="${name}"]`);
 
+// Movement, all of it skipped for people who ask for less of it.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const ease = 'cubic-bezier(.2, .8, .2, 1)';
+const animate = (element, frames, options) => still.matches ? null : element.animate(frames, { duration: 350, easing: ease, fill: 'backwards', ...options });
+const enter = (element, delay = 0) => animate(element, [{ opacity: 0, translate: '0 10px', offset: 0 }], { delay });
+const pop = element => animate(element, [{ scale: .8, offset: 0 }, { scale: 1.1, offset: .6 }]);
+// Change what is in a box, and let its height glide to the new size.
+const morph = (box, change) => {
+    const before = box.offsetHeight;
+    change();
+    const after = box.offsetHeight;
+    if (before !== after) animate(box, [{ height: `${before}px`, overflow: 'hidden' }, { height: `${after}px`, overflow: 'hidden' }]);
+};
+
 // Merge, confirm, then watch the stack land one by one from the bottom up.
 {
     const root = demo('stack');
@@ -11,16 +25,21 @@ const demo = name => document.querySelector(`[data-demo="${name}"]`);
     const cancel = root.querySelector('[data-cancel]');
     const start = list.innerHTML;
     const first = note.textContent;
-    const set = (tag, kind, text) => { tag.className = `tag ${kind}`; tag.textContent = text; };
+    const panel = root.closest('.window');
+    const set = (tag, kind, text) => { tag.className = `tag ${kind}`; tag.textContent = text; pop(tag); };
     const wait = ms => new Promise(done => setTimeout(done, ms));
     let step = 'ready'; // ready, confirm, merging, merged
 
     const show = (next, label, text) => {
         step = next;
-        button.textContent = label;
-        note.textContent = text;
-        cancel.hidden = next !== 'confirm';
+        morph(panel, () => {
+            button.textContent = label;
+            note.textContent = text;
+            cancel.hidden = next !== 'confirm';
+        });
         button.setAttribute('aria-disabled', next === 'merging');
+        enter(note);
+        if (!cancel.hidden) enter(cancel);
     };
 
     const merge = async () => {
@@ -45,6 +64,7 @@ const demo = name => document.querySelector(`[data-demo="${name}"]`);
         else if (step === 'confirm') merge();
         else if (step === 'merged') {
             list.innerHTML = start;
+            [...list.children].forEach((row, i) => enter(row, i * 60));
             set(state, 'is-open', 'Open');
             show('ready', 'Merge', first);
         }
@@ -104,11 +124,15 @@ const star = `
             art.textContent = star;
             out.append('$ star\n', art);
             log.scrollTop = log.scrollHeight;
+            // Drawn a row at a time.
+            animate(art, [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 900, easing: `steps(${star.split('\n').length})` });
             return;
         }
         const reply = !command ? '' : Object.hasOwn(replies, command) ? replies[command] : `${command}: not found. Try help.`;
-        out.append(`$ ${command}\n${reply && reply + '\n'}`);
+        const entry = Object.assign(document.createElement('span'), { className: 'entry', textContent: `$ ${command}\n${reply && reply + '\n'}` });
+        out.append(entry);
         log.scrollTop = log.scrollHeight;
+        enter(entry);
     });
 }
 
@@ -121,20 +145,28 @@ const star = `
     const again = root.querySelector('[data-again]');
     const [refuse, accept] = actions.children;
     const asked = [title.textContent, text.innerHTML];
+    const swap = change => {
+        morph(root, change);
+        [...root.children].filter(child => !child.hidden).forEach((child, i) => enter(child, i * 60));
+    };
     const answer = (heading, body) => {
-        title.textContent = heading;
-        text.textContent = body;
-        actions.hidden = true;
-        again.hidden = false;
+        swap(() => {
+            title.textContent = heading;
+            text.textContent = body;
+            actions.hidden = true;
+            again.hidden = false;
+        });
         again.focus({ preventScroll: true });
     };
 
     refuse.addEventListener('click', () => answer('Refused', 'ember-laptop stays outside. Nothing was shared.'));
     accept.addEventListener('click', () => answer('Signed in', 'Git just works on ember-laptop now. Sign it out whenever you like.'));
     again.addEventListener('click', () => {
-        [title.textContent, text.innerHTML] = asked;
-        actions.hidden = false;
-        again.hidden = true;
+        swap(() => {
+            [title.textContent, text.innerHTML] = asked;
+            actions.hidden = false;
+            again.hidden = true;
+        });
         accept.focus({ preventScroll: true });
     });
 }
@@ -164,14 +196,36 @@ const star = `
         list.prepend(card);
         list.lastElementChild.remove();
         // The older cards slide down to make room instead of jumping.
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (!still.matches) {
             const [, second, third] = list.children;
             const step = third.offsetTop - second.offsetTop;
             for (const older of [...list.children].slice(1)) {
-                older.animate([{ translate: `0 ${-step}px` }, { translate: '0 0' }], { duration: 500, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+                older.animate([{ translate: `0 ${-step}px` }, { translate: '0 0' }], { duration: 500, easing: ease });
             }
         }
         if (news.length) setTimeout(arrive, 2800);
     };
     setTimeout(arrive, 1500);
+}
+
+// The hero cards deal themselves in, and everything further down rises as you reach it.
+[...document.querySelector('.activity').children].forEach((card, i) => enter(card, i * 90));
+
+if (!still.matches) {
+    const waiting = new Map();
+    const watcher = new IntersectionObserver(entries => {
+        entries.filter(entry => entry.isIntersecting).forEach(({ target }, i) => {
+            const animation = waiting.get(target);
+            animation.effect.updateTiming({ delay: i * 70 });
+            animation.play();
+            watcher.unobserve(target);
+        });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    const rising = '.statement, .copy, .scene, .more h2, .grid li, .source > *, .install > h2, .install > p, .ways .panel, .faq h2, .faq details, .come .btn, .cards li';
+    for (const element of document.querySelectorAll(rising)) {
+        const animation = element.animate([{ opacity: 0, translate: '0 24px', offset: 0 }], { duration: 600, easing: ease, fill: 'backwards' });
+        animation.pause();
+        waiting.set(element, animation);
+        watcher.observe(element);
+    }
 }

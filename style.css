@@ -138,6 +138,19 @@ pre { overflow-x: auto; font: 14px/1.8 var(--mono); }
 .scene button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .cards strong { font-size: 15px; font-weight: 500; }
 
+/* Movement between states */
+.btn { transition: scale .15s var(--ease), background-color .2s, opacity .2s; }
+.btn:active { scale: .96; }
+.tag { transition: background-color .3s, color .3s; }
+.stack li::before { transition: background-color .3s; }
+/* The line between two push requests fills upwards as the upper one merges */
+.stack li:not(:last-child)::after { background: linear-gradient(var(--purple), var(--purple)) bottom / 100% 0 no-repeat var(--line); transition: background-size .6s var(--ease); }
+.stack li.is-merged:not(:last-child)::after { background-size: 100% 100%; }
+.entry { display: block; }
+details { interpolate-size: allow-keywords; }
+details::details-content { block-size: 0; overflow: clip; transition: block-size .3s var(--ease), content-visibility .3s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+
 /* The rest */
 .more, .source, .install, .faq { padding: 72px 0; }
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
@@ -191,4 +204,5 @@ footer p { margin-left: auto; }
     .scene::after { animation: none; }
     .activity li.is-new { animation: none; }
     .tag.is-merging::before { animation: none; }
+    .btn, .tag, .stack li::before, .stack li::after, details::details-content { transition: none !important; }
 }
