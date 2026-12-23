@@ -101,11 +101,23 @@ const star = `
     const log = root.querySelector('pre');
     const out = log.querySelector('code');
     const input = root.querySelector('input');
+    // Worded like the real programs, though nothing runs here.
+    const usage = `Usage: outcast <command>
+  login <address>   sign this machine in to a Cast
+  logout [address]  sign it out again
+  status            show where you are signed in
+  push              push and open a push request
+  outport           take everything with you
+  skill             teach coding agents Outcast
+  version           show which version this is`;
     const replies = {
-        help: 'cast  outcast status  outcast push  ls  whoami  star  clear',
-        cast: '# This one is pretend. Nothing is running.',
-        'outcast status': 'Signed in to cast.example.com (pretend).',
-        'outcast push': 'Pushed, and opened a push request. In spirit.',
+        help: 'Try: outcast, outcast login cast.example.com, outcast status, outcast push, cast setup, ls, whoami, star, clear',
+        outcast: usage,
+        'outcast help': usage,
+        'outcast login cast.example.com': 'Continue in your browser.\nSigned in to cast.example.com as ember. Git can use your repos there now.',
+        'outcast status': 'cast.example.com: signed in as ember on “ember-laptop”, read and push',
+        'outcast push': 'Pushed, and opened a push request. (Pretend.)',
+        'cast setup': '★ Let’s set up your Cast.\n# Pretend: nothing is being set up.',
         ls: 'data/  dreams/  dotfiles/',
         whoami: 'an outcast, and welcome',
     };

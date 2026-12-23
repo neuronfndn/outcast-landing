@@ -93,14 +93,17 @@
                     <p>We call a server a <strong>Cast</strong>. It’s one program, and a machine with 1 CPU and 1 GB of RAM is enough for a small group.</p>
                     <p>It makes a backup every day, repos included. You don’t need a mail server, because you invite people by sending them a link.</p>
                 </div>
-                <div class="scene" role="group" aria-label="Starting a Cast in a terminal">
+                <div class="scene" role="group" aria-label="Setting up a Cast in a terminal">
                     <div class="window terminal" data-demo="terminal">
-                        <pre role="log"><code><span class="prompt">$</span> export CAST_DATA_DIR=./data
-<span class="prompt">$</span> export CAST_PUBLIC_URL=https://cast.example.com
-<span class="prompt">$</span> cast
+                        <pre role="log"><code><span class="prompt">$</span> sudo npx @outcasts/cast setup
 
-<span class="note"># The first start prints a one-time link
-# for creating the admin.</span>
+★ Let’s set up your Cast.
+
+1 What address will people use?
+  Domain: cast.example.com
+
+<span class="note"># A few more questions, then a one-time
+# link for creating the admin.</span>
 </code></pre>
                         <form><span class="prompt" aria-hidden="true">$</span><input aria-label="Terminal command" placeholder="try help" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
                     </div>
@@ -173,16 +176,21 @@
             <div class="ways">
                 <div class="panel">
                     <h3 class="h3">Use a Cast</h3>
-                    <p>Install the tool and sign in.</p>
+                    <p>Install the tool and sign in with your passkey. Then push a branch and open a push request.</p>
                     <pre><code>npm install -g @outcasts/cli
-outcast login cast.example.com</code></pre>
+outcast login cast.example.com
+outcast push</code></pre>
                     <a class="btn btn-active" href="https://github.com/neuronfndn/outcast#use-a-cast">How to use a Cast</a>
                 </div>
                 <div class="panel">
                     <h3 class="h3">Run a Cast</h3>
-                    <p>You’ll need a Linux server with systemd and Git 2.43 or later, plus a domain name.</p>
+                    <p>You’ll need a Linux server with systemd, plus a domain name. Setup asks a few questions, installs Git if it’s missing, and starts your Cast.</p>
+                    <pre><code>sudo npx @outcasts/cast setup</code></pre>
+                    <p>Without Node, download it instead:</p>
                     <pre><code>tar xzf cast-linux-amd64.tar.gz
-cd cast-linux-amd64</code></pre>
+cd cast-linux-amd64
+sudo ./cast setup</code></pre>
+                    <p>Or build it from source with Go 1.27: <code>make build</code>, then <code>sudo bin/cast setup</code>.</p>
                     <div class="actions">
                         <a class="btn btn-active" href="https://github.com/neuronfndn/outcast/releases/latest">Download</a>
                         <a class="btn" href="https://github.com/neuronfndn/outcast/blob/main/docs/install.md">Install guide</a>
@@ -195,23 +203,23 @@ cd cast-linux-amd64</code></pre>
             <h2 class="h2">Questions</h2>
             <details>
                 <summary>Is Outcast ready?</summary>
-                <p>It’s an early alpha, so expect bugs, and keep another copy of anything important.</p>
+                <p>Ready to play with, yes. It’s an early alpha, so things will break. Please don’t give it the only copy of anything you’d cry over.</p>
             </details>
             <details>
                 <summary>What is a Cast?</summary>
-                <p>An Outcast server. Each one has its own accounts, repos and rules.</p>
+                <p>One Outcast server: yours, your friend’s, your club’s. It has its own accounts and repos, and whoever runs it makes the rules.</p>
             </details>
             <details>
                 <summary>Do I need the outcast program?</summary>
-                <p>No. Plain Git works over SSH, or over HTTPS with an access token. The tool just saves you setting that up.</p>
+                <p>Nope. Plain old Git is happy over SSH, or over HTTPS with an access token. The program just spares you the fiddling.</p>
             </details>
             <details>
                 <summary>Can I change my domain later?</summary>
-                <p>Try not to. Passkeys are tied to the domain, so after a change nobody can sign in with the ones they have.</p>
+                <p>You can, but you’ll wish you hadn’t. Passkeys stick to the domain, so everyone would need a recovery code to get back in. Pick one you really like.</p>
             </details>
             <details>
                 <summary>Which computers does it run on?</summary>
-                <p>The server runs on Linux, on 64-bit x86 or ARM. The outcast tool is built for macOS, Linux and Windows, but we haven’t tried the Windows build yet.</p>
+                <p>The server likes Linux, on 64-bit x86 or ARM. The outcast program is built for macOS, Linux and Windows, though we haven’t actually tried the Windows one. If you do, tell us how it went!</p>
             </details>
         </section>
         <section class="come wrap">
