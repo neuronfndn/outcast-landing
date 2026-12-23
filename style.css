@@ -147,9 +147,6 @@ pre { overflow-x: auto; font: 14px/1.8 var(--mono); }
 .stack li:not(:last-child)::after { background: linear-gradient(var(--purple), var(--purple)) bottom / 100% 0 no-repeat var(--line); transition: background-size .6s var(--ease); }
 .stack li.is-merged:not(:last-child)::after { background-size: 100% 100%; }
 .entry { display: block; }
-details { interpolate-size: allow-keywords; }
-details::details-content { block-size: 0; overflow: clip; transition: block-size .3s var(--ease), content-visibility .3s allow-discrete; }
-details[open]::details-content { block-size: auto; }
 
 /* The rest */
 .more, .source, .install, .faq { padding: 72px 0; }
@@ -170,7 +167,7 @@ details:last-child { border-bottom: 1px solid var(--line); }
 summary { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; color: var(--on-surface); font-weight: 500; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; font-family: var(--mono); }
-details[open] summary::after { content: "−"; }
+details[open]:not(.is-closing) summary::after { content: "−"; }
 details p { max-width: 46em; padding-bottom: 20px; }
 
 /* Footer */
@@ -204,5 +201,5 @@ footer p { margin-left: auto; }
     .scene::after { animation: none; }
     .activity li.is-new { animation: none; }
     .tag.is-merging::before { animation: none; }
-    .btn, .tag, .stack li::before, .stack li::after, details::details-content { transition: none !important; }
+    .btn, .tag, .stack li::before, .stack li::after { transition: none !important; }
 }

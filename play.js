@@ -4,9 +4,9 @@ const demo = name => document.querySelector(`[data-demo="${name}"]`);
 // Movement, all of it skipped for people who ask for less of it.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const ease = 'cubic-bezier(.2, .8, .2, 1)';
-const animate = (element, frames, options) => still.matches ? null : element.animate(frames, { duration: 350, easing: ease, fill: 'backwards', ...options });
-const enter = (element, delay = 0) => animate(element, [{ opacity: 0, translate: '0 10px', offset: 0 }], { delay });
-const pop = element => animate(element, [{ scale: .8, offset: 0 }, { scale: 1.1, offset: .6 }]);
+const animate = (element, frames, options) => still.matches ? null : element.animate(frames, { duration: 500, easing: ease, fill: 'backwards', ...options });
+const enter = (element, delay = 0) => animate(element, [{ opacity: 0, translate: '0 18px', offset: 0 }], { delay });
+const pop = element => animate(element, [{ scale: .6, offset: 0 }, { scale: 1.15, offset: .6 }]);
 // Change what is in a box, and let its height glide to the new size.
 const morph = (box, change) => {
     const before = box.offsetHeight;
@@ -228,16 +228,37 @@ if (!still.matches) {
     const watcher = new IntersectionObserver(entries => {
         entries.filter(entry => entry.isIntersecting).forEach(({ target }, i) => {
             const animation = waiting.get(target);
-            animation.effect.updateTiming({ delay: i * 70 });
+            animation.effect.updateTiming({ delay: i * 110 });
             animation.play();
             watcher.unobserve(target);
         });
     }, { rootMargin: '0px 0px -8% 0px' });
     const rising = '.statement, .copy, .scene, .more h2, .grid li, .source > *, .install > h2, .install > p, .ways .panel, .faq h2, .faq details, .come .btn, .cards li';
     for (const element of document.querySelectorAll(rising)) {
-        const animation = element.animate([{ opacity: 0, translate: '0 24px', offset: 0 }], { duration: 600, easing: ease, fill: 'backwards' });
+        const animation = element.animate([{ opacity: 0, translate: '0 56px', scale: .96, offset: 0 }], { duration: 900, easing: ease, fill: 'backwards' });
         animation.pause();
         waiting.set(element, animation);
         watcher.observe(element);
     }
+}
+
+// Answers slide open and shut. Done here because not every browser can do it in CSS.
+for (const details of document.querySelectorAll('.faq details')) {
+    const summary = details.querySelector('summary');
+    let sliding;
+    summary.addEventListener('click', event => {
+        if (still.matches) return;
+        event.preventDefault();
+        const opening = !details.open || details.classList.contains('is-closing');
+        const from = details.offsetHeight;
+        sliding?.cancel();
+        details.open = true;
+        details.classList.toggle('is-closing', !opening);
+        const to = opening ? details.offsetHeight : summary.offsetHeight + details.offsetHeight - details.clientHeight;
+        sliding = animate(details, [{ height: `${from}px`, overflow: 'hidden' }, { height: `${to}px`, overflow: 'hidden' }], { duration: 450 });
+        sliding.onfinish = () => {
+            details.open = opening;
+            details.classList.remove('is-closing');
+        };
+    });
 }
