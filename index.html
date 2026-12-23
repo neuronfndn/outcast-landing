@@ -3,101 +3,227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0b0b0c">
-    <title>Outcast</title>
-    <meta name="description" content="Welcome back to the internet, owned by you.">
-    <link rel="icon" type="image/svg+xml" href="neuron.svg">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+    <title>Outcast: a Git forge you own</title>
+    <meta name="description" content="A Git forge you can run yourself, with stacked push requests and passkey sign-in. Early alpha.">
+    <link rel="icon" type="image/svg+xml" href="star.svg">
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ubi.css">
     <link rel="stylesheet" href="style.css">
+    <script src="play.js" defer></script>
 </head>
-<body>
-    <div class="panel">
-        <img class="star" src="neuron.svg" alt="Neuron" width="52" height="32">
-
-        <main class="hero">
-            <h1 class="headline">
-                <del class="line"><span class="sign" aria-hidden="true">-</span><span>Owned by tech giants</span></del>
-                <ins class="line"><span class="sign" aria-hidden="true">+</span><span>Owned by you</span></ins>
-            </h1>
-
-            <a href="https://x.com/neuronfndn" class="btn btn-secondary">Follow @neuronfndn</a>
-        </main>
-
-        <footer class="credits">
-            <p class="made-by">Made by</p>
-            <div class="names">
-                <a class="name" href="https://embie.tech">
-                    ember
-                    <svg class="squiggle" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
-                        <path pathLength="1" d="M5 14 C14 4 22 4 30 13 S46 22 55 12 S72 4 81 13 S97 21 106 12 S122 4 131 13 S147 21 156 12 S174 5 195 11"/>
-                    </svg>
-                </a>
-                <a class="name" href="https://orb.gay">
-                    juniper
-                    <svg class="squiggle" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
-                        <path pathLength="1" d="M4 11 C12 19 20 21 28 12 S43 4 52 13 S68 21 77 12 S93 3 102 12 S118 21 127 12 S143 4 152 13 S172 20 196 9"/>
-                    </svg>
-                </a>
-            </div>
-        </footer>
-    </div>
-
-    <!-- Stamped text: coloured letters with shadow and light from being pressed in -->
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-        <defs>
-            <filter id="stamp" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
-                <feComponentTransfer in="SourceAlpha" result="outside"><feFuncA type="table" tableValues="0.62 0"/></feComponentTransfer>
-                <!-- shadow cast by the top edge -->
-                <feGaussianBlur in="outside" stdDeviation="0.7"/>
-                <feOffset dx="0.5" dy="1.9"/>
-                <feComposite in2="SourceAlpha" operator="in" result="shade"/>
-                <!-- lower wall facing the light -->
-                <feFlood flood-color="#fff" flood-opacity="0.3"/>
-                <feComposite in2="outside" operator="in"/>
-                <feOffset dy="-1.7"/>
-                <feGaussianBlur stdDeviation="0.99"/>
-                <feComposite in2="SourceAlpha" operator="in" result="wall"/>
-                <!-- bright lip along the bottom edge -->
-                <feFlood flood-color="#fff" flood-opacity="0.2"/>
-                <feComposite in2="SourceAlpha" operator="in"/>
-                <feOffset dx="0.4" dy="1.4"/>
-                <feGaussianBlur stdDeviation="0.3"/>
-                <feComposite in2="SourceAlpha" operator="out" result="lip"/>
-                <feMerge>
-                    <feMergeNode in="lip"/>
-                    <feMergeNode in="SourceGraphic"/>
-                    <feMergeNode in="wall"/>
-                    <feMergeNode in="shade"/>
-                </feMerge>
-            </filter>
-            <filter id="stamp-small" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
-                <feComponentTransfer in="SourceAlpha" result="outside"><feFuncA type="table" tableValues="0.62 0"/></feComponentTransfer>
-                <!-- shadow cast by the top edge -->
-                <feGaussianBlur in="outside" stdDeviation="0.35"/>
-                <feOffset dx="0.2" dy="0.9"/>
-                <feComposite in2="SourceAlpha" operator="in" result="shade"/>
-                <!-- lower wall facing the light -->
-                <feFlood flood-color="#fff" flood-opacity="0.3"/>
-                <feComposite in2="outside" operator="in"/>
-                <feOffset dy="-1.1"/>
-                <feGaussianBlur stdDeviation="0.50"/>
-                <feComposite in2="SourceAlpha" operator="in" result="wall"/>
-                <!-- bright lip along the bottom edge -->
-                <feFlood flood-color="#fff" flood-opacity="0.2"/>
-                <feComposite in2="SourceAlpha" operator="in"/>
-                <feOffset dx="0.3" dy="1"/>
-                <feGaussianBlur stdDeviation="0.3"/>
-                <feComposite in2="SourceAlpha" operator="out" result="lip"/>
-                <feMerge>
-                    <feMergeNode in="lip"/>
-                    <feMergeNode in="SourceGraphic"/>
-                    <feMergeNode in="wall"/>
-                    <feMergeNode in="shade"/>
-                </feMerge>
-            </filter>
-        </defs>
+<body class="ubi">
+    <svg class="sprite" aria-hidden="true">
+        <symbol id="star" viewBox="0 0 127 78"><path d="M61.8.91c.24-1.21 3.15-1.21 3.39 0l2 10.21c2.58 13.18 19.72 23.57 41.46 25.14l16.84 1.21c2.01.14 2.01 1.91 0 2.05l-16.84 1.21C86.91 42.3 69.77 52.69 67.19 65.87l-2 10.21c-.24 1.22-3.15 1.22-3.39 0l-2-10.21C57.22 52.69 40.08 42.3 18.34 40.73L1.5 39.52c-2-.14-2-1.91 0-2.05l16.84-1.21C40.08 34.69 57.22 24.3 59.8 11.12z"/></symbol>
     </svg>
+
+    <header class="top">
+        <nav class="wrap" aria-label="Main">
+            <a class="home" href="#" aria-label="Outcast"><svg class="star"><use href="#star"/></svg><span>outcast</span></a>
+            <a class="link" href="#features">Features</a>
+            <a class="link" href="#faq">FAQ</a>
+            <a class="link" href="https://github.com/neuronfndn/outcast">GitHub</a>
+            <a class="btn btn-active end" href="#install">Get Outcast</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro">
+            <div class="wrap">
+                <ul class="activity" aria-hidden="true">
+                    <li><i>j</i><span><b>juniper</b> opened <b>#24</b></span><time>4m ago</time></li>
+                    <li><i>e</i><span><b>ember</b> approved <b>#21</b></span><time>12m ago</time></li>
+                    <li><i>s</i><span><b>sam</b> pushed to <b>dotfiles</b></span><time>31m ago</time></li>
+                    <li><i>r</i><span><b>robin</b> vouched for <b>sam</b></span><time>1h ago</time></li>
+                    <li><i>j</i><span><b>juniper</b> forked <b>outcast</b></span><time>2h ago</time></li>
+                </ul>
+                <div>
+                <p class="chip">early alpha</p>
+                <h1>
+                    <del><span aria-hidden="true">-</span>Owned by tech giants</del>
+                    <ins><span aria-hidden="true">+</span>Owned by you</ins>
+                </h1>
+                <p class="lead">Outcast is a Git forge you can run yourself, for just you or for a group.</p>
+                <div class="actions">
+                    <a class="btn btn-active" href="#install">Get Outcast</a>
+                    <a class="btn" href="https://github.com/neuronfndn/outcast">Read the source</a>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="features">
+            <h2 class="statement wrap">What’s in it</h2>
+            <section class="feature wrap">
+                <div class="copy">
+                    <h2 class="h2">Stacked push requests</h2>
+                    <p>Push a branch to open a push request (our name for a pull request). You can also open one for each commit, stacked on top of each other.</p>
+                    <p>If you rebase or reorder commits, the stack keeps track of them. This works with Jujutsu as it is, or with Git after adding a hook.</p>
+                </div>
+                <div class="scene" role="group" aria-label="A stack of three push requests in Outcast">
+                    <div class="window" data-demo="stack">
+                        <div class="window-head">
+                            <strong>Sign in once on each computer</strong>
+                            <span class="tag is-open" data-state>Open</span>
+                        </div>
+                        <ol class="stack">
+                            <li><span>List machines in the settings</span><span class="tag is-open">Ready</span></li>
+                            <li><span>Sign a machine in through the browser</span><span class="tag is-open">Ready</span></li>
+                            <li class="is-merged"><span>Store a hash of each machine’s secrets</span><span class="tag is-merged">Merged</span></li>
+                        </ol>
+                        <div class="status">
+                            <span class="caption" aria-live="polite">All approved. Merging the top one merges the whole stack.</span>
+                            <span class="choices">
+                                <button type="button" class="btn" data-cancel hidden>Cancel</button>
+                                <button type="button" class="btn btn-green">Merge</button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="feature wrap">
+                <div class="copy">
+                    <h2 class="h2">Running a Cast</h2>
+                    <p>We call a server a <strong>Cast</strong>. It’s one program, and a machine with 1 CPU and 1 GB of RAM is enough for a small group.</p>
+                    <p>It makes a backup every day, repos included. You don’t need a mail server, because you invite people by sending them a link.</p>
+                </div>
+                <div class="scene" role="group" aria-label="Starting a Cast in a terminal">
+                    <div class="window terminal" data-demo="terminal">
+                        <pre role="log"><code><span class="prompt">$</span> export CAST_DATA_DIR=./data
+<span class="prompt">$</span> export CAST_PUBLIC_URL=https://cast.example.com
+<span class="prompt">$</span> cast
+
+<span class="note"># The first start prints a one-time link
+# for creating the admin.</span>
+</code></pre>
+                        <form><span class="prompt" aria-hidden="true">$</span><input aria-label="Terminal command" placeholder="try help" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="feature wrap">
+                <div class="copy">
+                    <h2 class="h2">Signing in</h2>
+                    <p>Run <code>outcast login</code> and approve it in your browser with a passkey. After that, Git over HTTPS works without copying any tokens.</p>
+                    <p>If the machine has no browser, you get a code to enter on your phone. You can sign any machine out from your settings.</p>
+                </div>
+                <div class="scene" role="group" aria-label="Approving a new machine">
+                    <div class="dialog" data-demo="machine">
+                        <h3 class="h3" aria-live="polite">Sign in this machine?</h3>
+                        <span data-text><strong>ember-laptop</strong> wants to read and push whatever you can. It cannot change your account.</span>
+                        <hr class="divider">
+                        <div class="dialog-actions">
+                            <button type="button" class="btn">Refuse</button>
+                            <button type="button" class="btn btn-active">Sign it in</button>
+                        </div>
+                        <button type="button" class="btn btn-block" data-again hidden>Ask again</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="feature wrap">
+                <div class="copy">
+                    <h2 class="h2">Home page</h2>
+                    <p>Push requests waiting on you are at the top. Below them is what happened in your repos, in order.</p>
+                    <p>There’s no trending page or suggested repos. You can bookmark a repo, and only you can see your bookmarks.</p>
+                </div>
+                <div class="scene" role="group" aria-label="The Outcast front page">
+                    <div class="window">
+                        <div class="window-head"><strong>Good morning, ember</strong></div>
+                        <p class="pills"><span>outcast</span><span>outcast-landing</span><span>dotfiles</span></p>
+                        <ul class="cards">
+                            <li><span class="caption">Review requested · outcast #24</span><strong>Keep Commits beside Report</strong></li>
+                            <li><span class="caption">Assigned to you · outcast #21</span><strong>Limit mail to strangers</strong></li>
+                            <li><span class="caption">Mentioned in · dotfiles #3</span><strong>Tidy the shell prompt</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="more wrap">
+            <h2 class="h2">Also</h2>
+            <ul class="grid">
+                <li><h3>Code and blame</h3><p>Browse files, preview READMEs and see who changed each line.</p></li>
+                <li><h3>Required reviews</h3><p>Can be turned on per branch. They apply to owners too.</p></li>
+                <li><h3>Security advisories</h3><p>People can report a problem privately, and you can fix it before publishing.</p></li>
+                <li><h3>Forks and imports</h3><p>Fork a repo, or import a public one from its URL.</p></li>
+                <li><h3>Vouches and checkmarks</h3><p>Vouch for people you know. Admins can verify organizations.</p></li>
+                <li><h3>Moderation</h3><p>User reports, moderator accounts and an audit log.</p></li>
+                <li><h3>Works without JavaScript</h3><p>You can browse and review with it off. Passkey sign-in does need it.</p></li>
+                <li><h3>Light and dark</h3><p>Follows your system setting.</p></li>
+            </ul>
+        </section>
+
+        <section class="source wrap">
+            <h2 class="h2">Source code</h2>
+            <p>Outcast is licensed under the AGPL-3.0. If you change it and run it for other people, you have to share your changes with them.</p>
+            <a class="btn" href="https://github.com/neuronfndn/outcast">View on GitHub</a>
+        </section>
+
+        <section class="install wrap" id="install">
+            <h2 class="h2">Get Outcast</h2>
+            <p><code>cast</code> is the server. <code>outcast</code> is the command line tool for using one.</p>
+            <div class="ways">
+                <div class="panel">
+                    <h3 class="h3">Use a Cast</h3>
+                    <p>Install the tool and sign in.</p>
+                    <pre><code>npm install -g @outcasts/cli
+outcast login cast.example.com</code></pre>
+                    <a class="btn btn-active" href="https://github.com/neuronfndn/outcast#use-a-cast">How to use a Cast</a>
+                </div>
+                <div class="panel">
+                    <h3 class="h3">Run a Cast</h3>
+                    <p>You’ll need a Linux server with systemd and Git 2.43 or later, plus a domain name.</p>
+                    <pre><code>tar xzf cast-linux-amd64.tar.gz
+cd cast-linux-amd64</code></pre>
+                    <div class="actions">
+                        <a class="btn btn-active" href="https://github.com/neuronfndn/outcast/releases/latest">Download</a>
+                        <a class="btn" href="https://github.com/neuronfndn/outcast/blob/main/docs/install.md">Install guide</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq wrap" id="faq">
+            <h2 class="h2">Questions</h2>
+            <details>
+                <summary>Is Outcast ready?</summary>
+                <p>It’s an early alpha, so expect bugs, and keep another copy of anything important.</p>
+            </details>
+            <details>
+                <summary>What is a Cast?</summary>
+                <p>An Outcast server. Each one has its own accounts, repos and rules.</p>
+            </details>
+            <details>
+                <summary>Do I need the outcast program?</summary>
+                <p>No. Plain Git works over SSH, or over HTTPS with an access token. The tool just saves you setting that up.</p>
+            </details>
+            <details>
+                <summary>Can I change my domain later?</summary>
+                <p>Try not to. Passkeys are tied to the domain, so after a change nobody can sign in with the ones they have.</p>
+            </details>
+            <details>
+                <summary>Which computers does it run on?</summary>
+                <p>The server runs on Linux, on 64-bit x86 or ARM. The outcast tool is built for macOS, Linux and Windows, but we haven’t tried the Windows build yet.</p>
+            </details>
+        </section>
+        <section class="come wrap">
+            <p class="statement">Try the alpha</p>
+            <a class="btn btn-active" href="#install">Get Outcast</a>
+        </section>
+    </main>
+
+    <footer class="wrap">
+        <a class="home" href="#" aria-label="Back to the top"><svg class="star"><use href="#star"/></svg></a>
+        <a class="link" href="https://x.com/neuronfndn">@neuronfndn</a>
+        <p>Made by <a class="name" href="https://embie.tech">ember</a> and <a class="name" href="https://orb.gay">juniper</a></p>
+    </footer>
 </body>
 </html>
